@@ -150,6 +150,25 @@
   }
 
   /* ---------- buttons / interactive ---------- */
+  .btn-copy {
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+  }
+
+  .btn-copy:hover {
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0 var(--glitch-a), 4px 4px 18px rgba(255, 46, 99, 0.25);
+  }
+
+  .btn-copy:active {
+    transform: translateY(0px) scale(0.97);
+    box-shadow: 2px 2px 0 var(--glitch-a);
+  }
+
+  .btn-copy:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
   .social-card {
     transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background 0.2s ease;
   }
@@ -237,6 +256,11 @@
     transform: translateY(-3px);
   }
 
+  /* copy toast */
+  #copy-toast {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
   ::selection {
     background: var(--ink);
     color: var(--bg);
@@ -310,6 +334,28 @@
       </span>
       and paired with $BTC.
     </p>
+  </section>
+
+  <!-- CONTRACT ADDRESS -->
+  <section class="px-6 pb-24">
+    <div class="max-w-2xl mx-auto text-center reveal">
+      <p class="font-pixel text-[11px] tracking-[0.15em] mb-5 opacity-80">CONTRACT ADDRESS</p>
+      <button
+        id="ca-copy"
+        class="btn-copy pixel-border w-full flex items-center justify-between gap-4 bg-[var(--surface)] text-[var(--cream)] px-5 py-4 sm:px-7 sm:py-5 cursor-pointer"
+        aria-label="Copy contract address"
+      >
+        <span class="font-mono text-[13px] sm:text-base truncate" id="ca-text">0x0281313f80e3aa465179FE02c31C4F3CEa2eF9B3</span>
+        <span class="font-pixel text-[10px] shrink-0 flex items-center gap-2">
+          <svg id="copy-icon" viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="11" height="11" rx="1"></rect>
+            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+          </svg>
+          COPY
+        </span>
+      </button>
+      <div id="copy-toast" class="font-mono text-xs mt-3 opacity-0 pointer-events-none">copied to clipboard ✓</div>
+    </div>
   </section>
 
   <!-- LORE -->
@@ -454,4 +500,27 @@
     { threshold: 0.15 }
   );
   revealEls.forEach((el) => io.observe(el));
+
+  // copy to clipboard
+  const copyBtn = document.getElementById('ca-copy');
+  const toast = document.getElementById('copy-toast');
+  copyBtn.addEventListener('click', async () => {
+    const text = document.getElementById('ca-text').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateY(0)';
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => {
+      toast.style.opacity = '0';
+    }, 1600);
+  });
 </script>
