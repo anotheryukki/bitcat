@@ -1,7 +1,7 @@
 <meta charset="UTF-8" />
 <title>$BITCAT — First Cat in Crypto</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="icon" type="image/png" href="pfpbtcat.png" />
+<link rel="icon" type="image/png" href="bitcat-pfp.png" />
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,7 +12,7 @@
 
 <style>
   :root {
-    --bg: #55edfc;
+    --bg: #defe00;
     --ink: #0b0b0c;
     --surface: #101012;
     --surface-2: #18191c;
@@ -31,8 +31,8 @@
   }
 
   body {
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--bg);
+    color: var(--ink);
     font-family: "Space Grotesk", sans-serif;
     overflow-x: hidden;
   }
@@ -150,25 +150,6 @@
   }
 
   /* ---------- buttons / interactive ---------- */
-  .btn-copy {
-    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
-  }
-
-  .btn-copy:hover {
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 var(--glitch-a), 4px 4px 18px rgba(255, 46, 99, 0.25);
-  }
-
-  .btn-copy:active {
-    transform: translateY(0px) scale(0.97);
-    box-shadow: 2px 2px 0 var(--glitch-a);
-  }
-
-  .btn-copy:focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: 3px;
-  }
-
   .social-card {
     transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background 0.2s ease;
   }
@@ -215,7 +196,7 @@
     display: inline-block;
     width: 130px;
     color: var(--bg);
-    filter: drop-shadow(0 0 14px rgba(85, 237, 252, 0.35));
+    filter: drop-shadow(0 0 14px rgba(222, 254, 0, 0.35));
     animation: cat-idle 3.6s ease-in-out infinite;
   }
 
@@ -256,11 +237,6 @@
     transform: translateY(-3px);
   }
 
-  /* copy toast */
-  #copy-toast {
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
-
   ::selection {
     background: var(--ink);
     color: var(--bg);
@@ -270,14 +246,31 @@
     box-shadow: 0 0 0 2px var(--ink);
   }
 
-  /* ---------- glitch cursor overlay ---------- */
-  #glitch-cursor-canvas {
-    position: fixed;
-    inset: 0;
+  /* ---------- hero robin badge ---------- */
+  .robin-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9em;
+    height: 1.9em;
+    vertical-align: middle;
+    margin: 0 0.18em;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 0 0 2px var(--ink), 3px 3px 0 var(--glitch-a);
+    transform: rotate(-5deg);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  }
+
+  .robin-badge img {
     width: 100%;
     height: 100%;
-    pointer-events: none;
-    z-index: 45;
+    object-fit: cover;
+  }
+
+  .tagline:hover .robin-badge {
+    transform: rotate(0deg) translateY(-2px);
+    box-shadow: 0 0 0 2px var(--ink), 5px 5px 0 var(--glitch-b);
   }
 </style>
 
@@ -311,30 +304,12 @@
       style="transition-delay: 0.16s"
     >
       First cat in crypto.<br class="sm:hidden" />
-      Now paired with BTC.
+      Now on
+      <span class="robin-badge">
+        <img src="robinhood.png" alt="Robinhood" />
+      </span>
+      and paired with $BTC.
     </p>
-  </section>
-
-  <!-- CONTRACT ADDRESS -->
-  <section class="px-6 pb-24">
-    <div class="max-w-2xl mx-auto text-center reveal">
-      <p class="font-pixel text-[11px] tracking-[0.15em] mb-5 opacity-80">CONTRACT ADDRESS</p>
-      <button
-        id="ca-copy"
-        class="btn-copy pixel-border w-full flex items-center justify-between gap-4 bg-[var(--surface)] text-[var(--cream)] px-5 py-4 sm:px-7 sm:py-5 cursor-pointer"
-        aria-label="Copy contract address"
-      >
-        <span class="font-mono text-[13px] sm:text-base truncate" id="ca-text">2vjkizBL53JaATBq5naBNDpewMTJYDu5Thj2HrTeyrwt</span>
-        <span class="font-pixel text-[10px] shrink-0 flex items-center gap-2">
-          <svg id="copy-icon" viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="9" y="9" width="11" height="11" rx="1"></rect>
-            <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
-          </svg>
-          COPY
-        </span>
-      </button>
-      <div id="copy-toast" class="font-mono text-xs mt-3 opacity-0 pointer-events-none">copied to clipboard ✓</div>
-    </div>
   </section>
 
   <!-- LORE -->
@@ -436,7 +411,7 @@
     <div class="max-w-2xl mx-auto text-center reveal">
       <p class="font-pixel text-[11px] tracking-[0.15em] mb-6 opacity-80">FIND THE CAT</p>
       <a
-        href="https://x.com/BITCATTTT"
+        href="https://x.com/bit_cat_rh"
         target="_blank"
         rel="noopener"
         class="social-card pixel-border inline-flex items-center gap-3 bg-[var(--ink)] text-[var(--bg)] px-7 py-4 sm:px-9 sm:py-5"
@@ -446,7 +421,7 @@
             d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
           />
         </svg>
-        <span class="font-mono text-sm sm:text-base">@BITCATTTT</span>
+        <span class="font-mono text-sm sm:text-base">@bit_cat_rh</span>
       </a>
     </div>
   </section>
@@ -479,125 +454,4 @@
     { threshold: 0.15 }
   );
   revealEls.forEach((el) => io.observe(el));
-
-  // copy to clipboard
-  const copyBtn = document.getElementById('ca-copy');
-  const toast = document.getElementById('copy-toast');
-  copyBtn.addEventListener('click', async () => {
-    const text = document.getElementById('ca-text').textContent;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch (e) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    }
-    toast.style.opacity = '1';
-    toast.style.transform = 'translateY(0)';
-    clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => {
-      toast.style.opacity = '0';
-    }, 1600);
-  });
-
-  // glitch cursor overlay (whole page)
-  (() => {
-    const canvas = document.createElement('canvas');
-    canvas.id = 'glitch-cursor-canvas';
-    document.body.appendChild(canvas);
-    const ctx = canvas.getContext('2d');
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    class GlitchBlock {
-      constructor(x, y) {
-        this.x = x + (Math.random() - 0.5) * 50;
-        this.y = y + (Math.random() - 0.5) * 50;
-        this.width = Math.random() * 50 + 10;
-        this.height = Math.random() * 30 + 5;
-        this.life = 100;
-        this.color = `hsla(${180 + Math.random() * 60}, 100%, 70%, ${Math.random() * 0.5 + 0.3})`;
-      }
-      draw() {
-        ctx.fillStyle = this.color;
-        ctx.fillRect(this.x, this.y, this.width, this.height);
-      }
-      update() {
-        this.life -= 1;
-        this.x += (Math.random() - 0.5) * 4;
-        this.y += (Math.random() - 0.5) * 4;
-      }
-    }
-
-    class Scanline {
-      constructor(y, height, speed) {
-        this.y = y;
-        this.height = height;
-        this.speed = speed;
-        this.life = 15;
-        this.offsetX = (Math.random() - 0.5) * 100;
-      }
-      draw() {
-        const imageData = ctx.getImageData(0, this.y, canvas.width, this.height);
-        ctx.putImageData(imageData, this.offsetX, this.y);
-        ctx.fillStyle = `hsla(${Math.random() * 360}, 100%, 50%, 0.05)`;
-        ctx.fillRect(0, this.y, canvas.width, this.height);
-      }
-      update() {
-        this.life -= 1;
-        this.y += this.speed;
-      }
-    }
-
-    let glitchBlocks = [];
-    let scanlines = [];
-
-    function animate() {
-      // fade previous frame's pixels toward transparent (not black) so it
-      // doesn't darken the page underneath — this is an overlay, not a bg
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.globalCompositeOperation = 'source-over';
-
-      for (let i = glitchBlocks.length - 1; i >= 0; i--) {
-        const block = glitchBlocks[i];
-        block.update();
-        block.draw();
-        if (block.life <= 0) glitchBlocks.splice(i, 1);
-      }
-
-      for (let i = scanlines.length - 1; i >= 0; i--) {
-        const line = scanlines[i];
-        line.update();
-        line.draw();
-        if (line.life <= 0) scanlines.splice(i, 1);
-      }
-
-      requestAnimationFrame(animate);
-    }
-    animate();
-
-    window.addEventListener('mousemove', (e) => {
-      if (Math.random() > 0.5) {
-        glitchBlocks.push(new GlitchBlock(e.clientX, e.clientY));
-      }
-    });
-
-    window.addEventListener('click', () => {
-      for (let i = 0; i < 20; i++) {
-        scanlines.push(
-          new Scanline(Math.random() * canvas.height, Math.random() * 10 + 1, (Math.random() - 0.5) * 4)
-        );
-      }
-    });
-  })();
 </script>
