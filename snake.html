@@ -1,0 +1,463 @@
+<meta charset="UTF-8" />
+<title>The Grid Prowler — $BITCAT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/jpeg" href="pfppp.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&display=swap"
+  rel="stylesheet"
+/>
+
+<style>
+  :root {
+    --bg: #55edfc;
+    --ink: #0b0b0c;
+    --surface: #101012;
+    --cream: #f4f1e4;
+    --glitch-a: #ff2e63;
+    --glitch-b: #00e5ff;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--ink);
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    font-family: "JetBrains Mono", monospace;
+    color: var(--cream);
+  }
+
+  .font-pixel {
+    font-family: "Press Start 2P", monospace;
+  }
+
+  #game-canvas {
+    position: fixed;
+    inset: 0;
+    display: block;
+    background: var(--ink);
+  }
+
+  #back-btn {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 20;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    background: var(--bg);
+    padding: 10px 14px;
+    box-shadow: 0 0 0 2px var(--ink), 3px 3px 0 var(--ink);
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.15s ease;
+  }
+
+  #back-btn:hover {
+    transform: translate(-2px, -2px);
+  }
+
+  #back-btn:active {
+    transform: translate(0, 0);
+  }
+
+  #back-btn:focus-visible {
+    outline: 3px solid var(--bg);
+    outline-offset: 3px;
+  }
+
+  .hud {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    padding: 16px 18px;
+  }
+
+  .hud-top {
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+  }
+
+  .hud-box {
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
+    line-height: 2;
+    letter-spacing: 0.06em;
+    color: var(--bg);
+    text-shadow: 0 0 8px rgba(85, 237, 252, 0.5);
+    text-align: right;
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 18px;
+    background: rgba(11, 11, 12, 0.94);
+    padding: 24px;
+  }
+
+  .overlay h1 {
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(16px, 4.5vw, 30px);
+    color: var(--bg);
+    text-shadow: 2px 2px 0 var(--glitch-a), -2px -2px 0 var(--glitch-b);
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .overlay p {
+    max-width: 480px;
+    line-height: 1.7;
+    font-size: 14px;
+    opacity: 0.85;
+    margin: 0;
+  }
+
+  .overlay .keys {
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    color: var(--cream);
+    opacity: 0.65;
+    line-height: 2.4;
+  }
+
+  .overlay .score-line {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 15px;
+    color: var(--cream);
+  }
+
+  .overlay .score-line span {
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .overlay button {
+    font-family: "Press Start 2P", monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    background: var(--bg);
+    border: none;
+    cursor: pointer;
+    padding: 14px 30px;
+    box-shadow: 0 0 0 2px var(--ink), 4px 4px 0 var(--ink);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
+  }
+
+  .overlay button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 2px var(--ink), 4px 4px 0 var(--ink), 4px 4px 18px rgba(85, 237, 252, 0.35);
+  }
+
+  .overlay button:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .overlay button:focus-visible {
+    outline: 3px solid var(--glitch-b);
+    outline-offset: 3px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+</style>
+
+<canvas id="game-canvas"></canvas>
+
+<a id="back-btn" href="arcade.html">&larr; ARCADE</a>
+
+<div class="hud">
+  <div class="hud-top">
+    <div class="hud-box">
+      SCORE <span id="hud-score">0</span><br />
+      PACKETS <span id="hud-packets">0</span>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="start-screen">
+  <h1>THE GRID<br />PROWLER</h1>
+  <p>
+    Prowl the corrupted grid as the cat. Every data node you steal leaves a trailing packet behind you —
+    <span style="color: var(--glitch-a)">cross your own signal and the connection is severed.</span>
+  </p>
+  <div class="keys">WASD / ARROWS — STEER&nbsp;&nbsp;&nbsp;COLLECT DATA NODES&nbsp;&nbsp;&nbsp;AVOID YOUR TRAIL & WALLS</div>
+  <button id="start-btn">START</button>
+</div>
+
+<div class="overlay" id="gameover-screen" hidden>
+  <h1>TRAIL SEVERED</h1>
+  <p class="score-line">
+    FINAL SCORE <span id="final-score">0</span> &middot; PACKETS <span id="final-packets">0</span>
+  </p>
+  <button id="restart-btn">RETRY</button>
+</div>
+
+<script>
+  const canvas = document.getElementById('game-canvas');
+  const ctx = canvas.getContext('2d');
+
+  const COLORS = {
+    bg: '#55edfc',
+    ink: '#0b0b0c',
+    cream: '#f4f1e4',
+    glitchA: '#ff2e63',
+    glitchB: '#00e5ff',
+  };
+
+  const CELL_W = 132;
+  const CELL_H = 26;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // ---------- input ----------
+  const DIRS = {
+    w: { x: 0, y: -1 },
+    arrowup: { x: 0, y: -1 },
+    s: { x: 0, y: 1 },
+    arrowdown: { x: 0, y: 1 },
+    a: { x: -1, y: 0 },
+    arrowleft: { x: -1, y: 0 },
+    d: { x: 1, y: 0 },
+    arrowright: { x: 1, y: 0 },
+  };
+  let queuedDir = null;
+
+  window.addEventListener('keydown', (e) => {
+    const k = e.key.toLowerCase();
+    if (DIRS[k]) {
+      e.preventDefault();
+      const d = DIRS[k];
+      const cur = snake.length ? snake[0].dir : d;
+      // ignore direct 180-degree reversal
+      if (d.x === -cur.x && d.y === -cur.y) return;
+      queuedDir = d;
+    }
+  });
+
+  // ---------- flavor tags ----------
+  const FLAVOR_TAGS = ['[KEY_DECRYPTED]', '[NODE_CAPTURED]', '[HASH_SYNC]', '[AUTH_TOKEN]', '[LINK_ESTABLISHED]'];
+  let packetCounter = 0;
+  function nextTag() {
+    if (Math.random() < 0.4) {
+      return FLAVOR_TAGS[Math.floor(Math.random() * FLAVOR_TAGS.length)];
+    }
+    packetCounter += 1;
+    return `[DATA_PACKET_#${String(packetCounter).padStart(2, '0')}]`;
+  }
+
+  // ---------- grid / state ----------
+  let cols, rows;
+  let snake, food, score, packets, tickMs, tickTimer, state;
+
+  function computeGrid() {
+    cols = Math.max(6, Math.floor(canvas.width / CELL_W));
+    rows = Math.max(6, Math.floor(canvas.height / CELL_H));
+  }
+
+  function cellCenter(gx, gy) {
+    const offX = (canvas.width - cols * CELL_W) / 2;
+    const offY = (canvas.height - rows * CELL_H) / 2;
+    return { x: offX + gx * CELL_W + CELL_W / 2, y: offY + gy * CELL_H + CELL_H / 2 };
+  }
+
+  function spawnFood() {
+    let gx, gy, tries = 0;
+    do {
+      gx = Math.floor(Math.random() * cols);
+      gy = Math.floor(Math.random() * rows);
+      tries++;
+    } while (snake.some((s) => s.gx === gx && s.gy === gy) && tries < 200);
+    food = { gx, gy, pulse: 0 };
+  }
+
+  function resetGame() {
+    computeGrid();
+    packetCounter = 0;
+    const startX = Math.floor(cols / 2);
+    const startY = Math.floor(rows / 2);
+    snake = [{ gx: startX, gy: startY, dir: { x: 1, y: 0 }, tag: 'm)' }];
+    queuedDir = { x: 1, y: 0 };
+    score = 0;
+    packets = 0;
+    tickMs = 260;
+    tickTimer = 0;
+    spawnFood();
+    updateHud();
+  }
+
+  function updateHud() {
+    document.getElementById('hud-score').textContent = score;
+    document.getElementById('hud-packets').textContent = packets;
+  }
+
+  function gameOver() {
+    state = 'gameover';
+    document.getElementById('final-score').textContent = score;
+    document.getElementById('final-packets').textContent = packets;
+    document.getElementById('gameover-screen').hidden = false;
+  }
+
+  function step() {
+    const dir = queuedDir || snake[0].dir;
+    const head = snake[0];
+    const newHead = { gx: head.gx + dir.x, gy: head.gy + dir.y, dir, tag: 'm)' };
+
+    if (newHead.gx < 0 || newHead.gx >= cols || newHead.gy < 0 || newHead.gy >= rows) {
+      gameOver();
+      return;
+    }
+
+    const ate = newHead.gx === food.gx && newHead.gy === food.gy;
+    const bodyToCheck = ate ? snake : snake.slice(0, -1);
+    if (bodyToCheck.some((s) => s.gx === newHead.gx && s.gy === newHead.gy)) {
+      gameOver();
+      return;
+    }
+
+    snake.unshift(newHead);
+    if (snake[1]) snake[1].tag = snake[1].tag === 'm)' ? nextTag() : snake[1].tag;
+
+    if (ate) {
+      score += 10;
+      packets += 1;
+      tickMs = Math.max(110, tickMs - 4);
+      spawnFood();
+      updateHud();
+    } else {
+      snake.pop();
+    }
+  }
+
+  // ---------- loop ----------
+  let lastT = performance.now();
+  function loop(t) {
+    const dt = t - lastT;
+    lastT = t;
+
+    if (state === 'playing') {
+      tickTimer += dt;
+      if (tickTimer >= tickMs) {
+        tickTimer = 0;
+        step();
+      }
+      food.pulse += dt;
+    }
+
+    render(t);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame((t) => {
+    lastT = t;
+    requestAnimationFrame(loop);
+  });
+
+  function render(tNow) {
+    ctx.fillStyle = COLORS.ink;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    if (!cols) return;
+
+    const offX = (canvas.width - cols * CELL_W) / 2;
+    const offY = (canvas.height - rows * CELL_H) / 2;
+
+    // grid lines
+    ctx.strokeStyle = 'rgba(85, 237, 252, 0.06)';
+    ctx.lineWidth = 1;
+    for (let c = 0; c <= cols; c++) {
+      const x = offX + c * CELL_W;
+      ctx.beginPath();
+      ctx.moveTo(x, offY);
+      ctx.lineTo(x, offY + rows * CELL_H);
+      ctx.stroke();
+    }
+    for (let r = 0; r <= rows; r++) {
+      const y = offY + r * CELL_H;
+      ctx.beginPath();
+      ctx.moveTo(offX, y);
+      ctx.lineTo(offX + cols * CELL_W, y);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(85, 237, 252, 0.25)';
+    ctx.strokeRect(offX, offY, cols * CELL_W, rows * CELL_H);
+
+    if (state !== 'playing' && state !== 'gameover') return;
+
+    // food
+    const fc = cellCenter(food.gx, food.gy);
+    const pulse = 0.6 + Math.sin(food.pulse / 180) * 0.4;
+    ctx.font = "bold 12px 'JetBrains Mono', monospace";
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = COLORS.glitchA;
+    ctx.globalAlpha = pulse;
+    ctx.shadowColor = COLORS.glitchA;
+    ctx.shadowBlur = 14;
+    ctx.fillText('[DATA_NODE]', fc.x, fc.y);
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = 1;
+
+    // body (tail to head)
+    ctx.font = "11px 'JetBrains Mono', monospace";
+    for (let i = snake.length - 1; i >= 1; i--) {
+      const s = snake[i];
+      const c = cellCenter(s.gx, s.gy);
+      ctx.fillStyle = i % 2 === 0 ? COLORS.bg : COLORS.glitchB;
+      ctx.globalAlpha = 0.85;
+      ctx.fillText(s.tag, c.x, c.y);
+    }
+    ctx.globalAlpha = 1;
+
+    // head
+    const head = snake[0];
+    const hc = cellCenter(head.gx, head.gy);
+    ctx.font = "bold 16px 'JetBrains Mono', monospace";
+    ctx.fillStyle = COLORS.bg;
+    ctx.shadowColor = COLORS.bg;
+    ctx.shadowBlur = 16;
+    ctx.fillText('m)', hc.x, hc.y);
+    ctx.shadowBlur = 0;
+  }
+
+  // ---------- screens ----------
+  document.getElementById('start-btn').addEventListener('click', () => {
+    document.getElementById('start-screen').hidden = true;
+    resetGame();
+    state = 'playing';
+  });
+  document.getElementById('restart-btn').addEventListener('click', () => {
+    document.getElementById('gameover-screen').hidden = true;
+    resetGame();
+    state = 'playing';
+  });
+</script>
