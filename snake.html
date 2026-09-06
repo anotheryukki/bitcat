@@ -441,11 +441,11 @@
     // head
     const head = snake[0];
     const hc = cellCenter(head.gx, head.gy);
-    ctx.font = "bold 16px 'JetBrains Mono', monospace";
+    ctx.font = "bold 15px 'JetBrains Mono', monospace";
     ctx.fillStyle = COLORS.bg;
     ctx.shadowColor = COLORS.bg;
     ctx.shadowBlur = 16;
-    ctx.fillText('m)', hc.x, hc.y);
+    ctx.fillText('=^..^=', hc.x, hc.y);
     ctx.shadowBlur = 0;
   }
 
