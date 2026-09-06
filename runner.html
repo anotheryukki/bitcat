@@ -236,7 +236,12 @@
   const HOP_VELOCITY = -430;
   const GROUND_H = 46;
 
-  let player, walls, debris, particles, score, scrollSpeed, wallGap, state, spawnTimer, debrisTimer, streamOffset;
+  let player = null;
+  let walls = [];
+  let debris = [];
+  let particles = [];
+  let score, scrollSpeed, wallGap, state, spawnTimer, debrisTimer, streamOffset;
+  streamOffset = 0;
 
   function resetGame() {
     player = { x: Math.min(canvas.width * 0.26, 220), y: canvas.height / 2, vy: 0, r: 15, rot: 0 };
