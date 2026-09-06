@@ -75,7 +75,7 @@
   }
 
   main {
-    max-width: 880px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 100px 24px 80px;
   }
@@ -112,6 +112,12 @@
   @media (min-width: 640px) {
     .game-grid {
       grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .game-grid {
+      grid-template-columns: 1fr 1fr 1fr;
     }
   }
 
@@ -213,6 +219,14 @@
       <h2>THE GRID<br />PROWLER</h2>
       <p>Prowl the grid collecting data nodes. Each one you steal leaves a trailing packet behind — don't cross your own signal.</p>
       <div class="ascii-preview">m) [DATA_PACKET_#03] [KEY_DECRYPTED]</div>
+      <span class="play">PLAY &rarr;</span>
+    </a>
+
+    <a class="game-card" href="runner.html" target="_blank" rel="noopener">
+      <span class="tag">ASCII RUNNER</span>
+      <h2>DATASTREAM<br />RUNNER</h2>
+      <p>Click or press space to hop the cat through a flowing stream of debris. Time it wrong and the data walls close in.</p>
+      <div class="ascii-preview">=^..^=&#10;&#124;&#124;      [X]      &#124;&#124;</div>
       <span class="play">PLAY &rarr;</span>
     </a>
   </div>
